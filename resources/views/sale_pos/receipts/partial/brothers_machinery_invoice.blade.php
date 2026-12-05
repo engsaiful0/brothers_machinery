@@ -377,32 +377,32 @@
         <tfoot>
             <tr class="brothers-totals-row">
                 <td colspan="2" class="brothers-totals-spacer"></td>
-                <td colspan="2" class="brothers-totals-label">TOTAL AMOUNT:</td>
+                <td colspan="2" class="brothers-totals-label">TOTAL AMOUNT</td>
                 <td class="brothers-totals-value">{{ $gross_total }}</td>
             </tr>
             @if($has_discount)
                 <tr class="brothers-totals-row">
                     <td colspan="2" class="brothers-totals-spacer"></td>
-                    <td colspan="2" class="brothers-totals-label">DISCOUNT:</td>
+                    <td colspan="2" class="brothers-totals-label">DISCOUNT</td>
                     <td class="brothers-totals-value">{{ $discount_total }}</td>
                 </tr>
                 <tr class="brothers-totals-row">
                     <td colspan="2" class="brothers-totals-spacer"></td>
-                    <td colspan="2" class="brothers-totals-label">NET TOTAL:</td>
+                    <td colspan="2" class="brothers-totals-label">NET TOTAL</td>
                     <td class="brothers-totals-value">{{ $after_discount_total }}</td>
                 </tr>
             @endif
             @if($has_vat)
                 <tr class="brothers-totals-row">
                     <td colspan="2" class="brothers-totals-spacer"></td>
-                    <td colspan="2" class="brothers-totals-label">{{ $receipt_details->vat_label }}:</td>
+                    <td colspan="2" class="brothers-totals-label">{{ $receipt_details->vat_label }}</td>
                     <td class="brothers-totals-value">{{ $vat_total }}</td>
                 </tr>
             @endif
             @if($show_grand_total)
                 <tr class="brothers-totals-row">
                     <td colspan="2" class="brothers-totals-spacer"></td>
-                    <td colspan="2" class="brothers-totals-label">GRAND TOTAL:</td>
+                    <td colspan="2" class="brothers-totals-label">GRAND TOTAL</td>
                     <td class="brothers-totals-value">{{ $net_total }}</td>
                 </tr>
             @endif
