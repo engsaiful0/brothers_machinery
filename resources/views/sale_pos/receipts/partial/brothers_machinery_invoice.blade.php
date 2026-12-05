@@ -33,6 +33,20 @@
     $net_unformatted = $receipt_details->total_unformatted ?? 0;
 
     $util = app(\App\Utils\Util::class);
+
+    // Totals block: TOTAL -> DISCOUNT -> NET TOTAL (after discount) -> VAT -> GRAND TOTAL (final payable).
+    // VAT is charged on the after-discount amount and is already included in the final total.
+    $has_vat = ! empty($receipt_details->vat);
+    $after_discount_unformatted = max(0, (float) ($receipt_details->subtotal_unformatted ?? 0) - (float) ($receipt_details->discount_amount_unformatted ?? 0));
+    $currency_format = (array) ($receipt_details->currency ?? []);
+    $after_discount_total = number_format(
+        $after_discount_unformatted,
+        (int) session('business.currency_precision', 2),
+        $currency_format['decimal_separator'] ?? '.',
+        $currency_format['thousand_separator'] ?? ','
+    );
+    // Grand total whenever something (VAT, shipping, tax...) is added on top of the after-discount amount.
+    $show_grand_total = $has_vat || abs((float) $net_unformatted - $after_discount_unformatted) > 0.005;
     if (! empty($receipt_details->total_in_words)) {
         $amount_in_words = format_amount_in_words(str_ireplace(['lakh', 'lakhs'], 'LAC', $receipt_details->total_in_words));
     } else {
@@ -235,6 +249,9 @@
 
 <div class="brothers-invoice">
     <table class="brothers-meta">
+        <tr class="brothers-bill-spacer">
+            <td colspan="6">&nbsp;</td>
+        </tr>
         <tr>
             <td colspan="6" class="brothers-bill-title">BILL</td>
         </tr>
@@ -369,18 +386,23 @@
                     <td colspan="2" class="brothers-totals-label">DISCOUNT:</td>
                     <td class="brothers-totals-value">{{ $discount_total }}</td>
                 </tr>
+                <tr class="brothers-totals-row">
+                    <td colspan="2" class="brothers-totals-spacer"></td>
+                    <td colspan="2" class="brothers-totals-label">NET TOTAL:</td>
+                    <td class="brothers-totals-value">{{ $after_discount_total }}</td>
+                </tr>
             @endif
-            @if(!empty($receipt_details->vat))
+            @if($has_vat)
                 <tr class="brothers-totals-row">
                     <td colspan="2" class="brothers-totals-spacer"></td>
                     <td colspan="2" class="brothers-totals-label">{{ $receipt_details->vat_label }}:</td>
                     <td class="brothers-totals-value">{{ $vat_total }}</td>
                 </tr>
             @endif
-            @if($has_discount)
+            @if($show_grand_total)
                 <tr class="brothers-totals-row">
                     <td colspan="2" class="brothers-totals-spacer"></td>
-                    <td colspan="2" class="brothers-totals-label">NET TOTAL:</td>
+                    <td colspan="2" class="brothers-totals-label">GRAND TOTAL:</td>
                     <td class="brothers-totals-value">{{ $net_total }}</td>
                 </tr>
             @endif

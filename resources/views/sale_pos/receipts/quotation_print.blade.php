@@ -170,6 +170,10 @@
         if ($order_tax > 0) $total_rows[] = ['Order Tax ('.(optional($transaction->tax)->name ?: 'Tax').')', $order_tax];
         if ($shipping > 0) $total_rows[] = ['Shipping', $shipping];
         if ($packing_charge > 0) $total_rows[] = ['Packing Charge', $packing_charge];
+        // Final payable amount (VAT and any charges included) whenever something is added after the discount.
+        if (count($total_rows) > 1 && abs($grand_total - ($discount > 0 ? $net_total : $subtotal)) > 0.005) {
+            $total_rows[] = ['Grand Total', $grand_total];
+        }
     @endphp
     @php $quotation_intro = trim((string) ($transaction->quotation_intro ?? '')) ?: \App\Transaction::DEFAULT_QUOTATION_INTRO; @endphp
     <p class="greeting">Dear Sir,<br>{!! nl2br(e($quotation_intro)) !!}</p>
