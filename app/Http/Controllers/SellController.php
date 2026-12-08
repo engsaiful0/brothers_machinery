@@ -704,6 +704,8 @@ class SellController extends Controller
 
         //Added check because $users is of no use if enable_contact_assign if false
         $users = config('constants.enable_contact_assign') ? User::forDropdown($business_id, false, false, false, true) : [];
+        // Employees selectable as the company signatory on the bill / quotation print.
+        $signatory_users = User::forDropdown($business_id, false);
 
         $change_return = $this->dummyPaymentLine;
 
@@ -735,6 +737,7 @@ class SellController extends Controller
                 'statuses',
                 'is_order_request_enabled',
                 'users',
+                'signatory_users',
                 'default_price_group_id',
                 'change_return'
             ));
@@ -1164,9 +1167,11 @@ class SellController extends Controller
 
         //Added check because $users is of no use if enable_contact_assign if false
         $users = config('constants.enable_contact_assign') ? User::forDropdown($business_id, false, false, false, true) : [];
+        // Employees selectable as the company signatory on the bill / quotation print.
+        $signatory_users = User::forDropdown($business_id, false);
 
         return view('sell.edit')
-            ->with(compact('business_details', 'taxes', 'sell_details', 'transaction', 'commission_agent', 'types', 'customer_groups', 'pos_settings', 'waiters', 'invoice_schemes', 'default_invoice_schemes', 'redeem_details', 'edit_discount', 'edit_price', 'shipping_statuses', 'warranties', 'statuses', 'sales_orders', 'payment_types', 'accounts', 'payment_lines', 'change_return', 'is_order_request_enabled', 'customer_due', 'users'));
+            ->with(compact('business_details', 'taxes', 'sell_details', 'transaction', 'commission_agent', 'types', 'customer_groups', 'pos_settings', 'waiters', 'invoice_schemes', 'default_invoice_schemes', 'redeem_details', 'edit_discount', 'edit_price', 'shipping_statuses', 'warranties', 'statuses', 'sales_orders', 'payment_types', 'accounts', 'payment_lines', 'change_return', 'is_order_request_enabled', 'customer_due', 'users', 'signatory_users'));
     }
 
     /**

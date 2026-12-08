@@ -22,6 +22,11 @@
     $sales_rep_contact = optional($sales_rep)->contact_number ?? '';
     $signature_name = trim($receipt_details->sales_person ?? $receipt_details->signature_user_name ?? $receipt_details->added_by ?? '');
     $signature_designation = trim($receipt_details->signature_user_designation ?? '');
+    // Company signatory chosen on the sale form replaces the creator under "Best Regards".
+    if (trim($receipt_details->bill_signatory_name ?? '') !== '') {
+        $signature_name = trim($receipt_details->bill_signatory_name);
+        $signature_designation = trim($receipt_details->bill_signatory_designation ?? '');
+    }
     $signature_company = trim($branding['company_name'] ?? 'Brothers Machinery');
     $title = ! empty($sub_status) && $sub_status === 'proforma' ? 'PROFORMA INVOICE' : 'Price Quotation';
 @endphp

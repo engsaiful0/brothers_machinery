@@ -564,6 +564,7 @@
 						{!! Form::textarea('sale_note', null, ['class' => 'form-control', 'rows' => 3]); !!}
 					</div>
 			    </div>
+				@include('sell.partials.bill_signatory_field')
 				@if(($status ?? null) === 'quotation')
 					@include('sell.partials.quotation_intro_field')
 					@include('sell.partials.commercial_terms_field')

@@ -60,15 +60,22 @@
     $signature_designation = trim($receipt_details->signature_user_designation ?? '');
     $signature_contact = trim($receipt_details->signature_user_contact ?? '');
 
+    // "Best Regards" block: the company signatory chosen on the sale, otherwise the user who created it.
+    // (The Sales Rep. rows above keep using the creator.)
+    $has_bill_signatory = trim($receipt_details->bill_signatory_name ?? '') !== '';
+    $regards_name = $has_bill_signatory ? trim($receipt_details->bill_signatory_name) : $signature_name;
+    $regards_designation = $has_bill_signatory ? trim($receipt_details->bill_signatory_designation ?? '') : $signature_designation;
+    $regards_contact = $has_bill_signatory ? trim($receipt_details->bill_signatory_contact ?? '') : $signature_contact;
+
     $default_signature = 'Best regards<br><span class="brothers-signature-from">From <strong>Brothers Machinery</strong></span>';
-    if ($signature_name !== '') {
-        $default_signature .= '<br><strong>' . e($signature_name) . '</strong>';
+    if ($regards_name !== '') {
+        $default_signature .= '<br><strong>' . e($regards_name) . '</strong>';
     }
-    if ($signature_designation !== '') {
-        $default_signature .= '<br>' . e($signature_designation);
+    if ($regards_designation !== '') {
+        $default_signature .= '<br>' . e($regards_designation);
     }
-    if ($signature_contact !== '') {
-        $default_signature .= '<br>Cell # ' . e($signature_contact);
+    if ($regards_contact !== '') {
+        $default_signature .= '<br>Cell # ' . e($regards_contact);
     }
 @endphp
 

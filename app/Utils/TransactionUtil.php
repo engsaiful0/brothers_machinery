@@ -2102,6 +2102,19 @@ class TransactionUtil extends Util
             }
         }
 
+        // Company signatory chosen on the sale form; prints under "Best Regards" instead of the creator.
+        $output['bill_signatory_name'] = '';
+        $output['bill_signatory_designation'] = '';
+        $output['bill_signatory_contact'] = '';
+        if (! empty($transaction->bill_signatory_id)) {
+            $bill_signatory = \App\User::where('business_id', $transaction->business_id)->find($transaction->bill_signatory_id);
+            if (! empty($bill_signatory)) {
+                $output['bill_signatory_name'] = trim("{$bill_signatory->surname} {$bill_signatory->first_name} {$bill_signatory->last_name}");
+                $output['bill_signatory_designation'] = trim((string) ($bill_signatory->designation ?? ''));
+                $output['bill_signatory_contact'] = trim((string) ($bill_signatory->contact_number ?? ''));
+            }
+        }
+
         return (object) $output;
     }
 

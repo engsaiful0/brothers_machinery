@@ -2980,6 +2980,15 @@ class SellPosController extends Controller
      */
     private function saveCommercialTerms(Request $request, $transaction, $business_id)
     {
+        // Company signatory printed under "Best Regards" (empty = the user who created the sale).
+        if ($request->has('bill_signatory_submitted')) {
+            $signatory_id = (int) $request->input('bill_signatory_id');
+            $transaction->bill_signatory_id = $signatory_id > 0
+                && \App\User::where('business_id', $business_id)->where('id', $signatory_id)->exists()
+                ? $signatory_id : null;
+            $transaction->save();
+        }
+
         // Quotation introduction line, saved per quotation (blank falls back to the default on print).
         if ($request->has('quotation_intro_submitted')) {
             $intro = trim((string) $request->input('quotation_intro', ''));

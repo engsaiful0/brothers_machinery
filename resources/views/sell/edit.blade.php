@@ -486,6 +486,7 @@
 						{!! Form::textarea('sale_note', $transaction->additional_notes, ['class' => 'form-control', 'rows' => 3]); !!}
 					</div>
 			    </div>
+				@include('sell.partials.bill_signatory_field')
 				@if($transaction->is_quotation)
 					@include('sell.partials.quotation_intro_field')
 					@include('sell.partials.commercial_terms_field')
